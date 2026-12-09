@@ -9,3 +9,4 @@
 | 3 | [Křivky: 3D loga z SVG (drilex, burger, ryba)](3-logos/) | <img src="3-logos/drilex-logo-preview.png" width="320"> |
 | 4 | [Darček: stylizované vianočné darčeky](4-gift/) | <img src="4-gift/gift-preview.png" width="320"> |
 | 5 | [Vianočná pohľadnica: Adlerka](5-postcard/) | <img src="5-postcard/postcard.png" width="320"> |
+| 6 | [Ohňostroj: časticové systémy](6-fireworks/) | <img src="6-fireworks/fireworks-114.png" width="320"> |
