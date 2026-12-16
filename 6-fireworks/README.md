@@ -1,6 +1,8 @@
 # 6 – Ohňostroj (časticové systémy)
 
-![Ohňostroj](fireworks-114.png)
+![Ohňostroj](fireworks-preview.gif)
+
+▶ **[Video so zvukom: `fireworks.mp4`](fireworks.mp4)** (10 s, 1280 × 720, AAC stereo)
 
 Podklady k zadaniu:
 - [Blender manuál: Particles](https://docs.blender.org/manual/en/latest/physics/particles/index.html)
@@ -14,11 +16,9 @@ a dvaja diváci na móle.
 | Súbor | Popis |
 | --- | --- |
 | `fireworks.blend` | Scéna (Blender 5.0+, Eevee), 240 snímkov pri 24 fps (10 s) |
-| `fireworks.mp4` | Vyrenderovaná animácia (1280 × 720) |
-| `fireworks-114.png`, `fireworks-200.png` | Ukážkové snímky |
-| `assets/` | Sem patrí nočná obloha `dikhololo_night_4k.exr` a zvuk `fireworks.wav` (pozri nižšie) |
-
-![](fireworks-200.png)
+| `fireworks.mp4` | Vyrenderovaná animácia so zvukom (1280 × 720, 24 fps) |
+| `fireworks-preview.gif` | Animovaný náhľad pre README (640 px, 12 fps, bez zvuku) |
+| `assets/fireworks-synth.wav` | Zvuk ohňostroja (vlastný, vygenerovaný presne podľa animácie) |
 
 ## Časticové systémy
 
@@ -54,14 +54,18 @@ Každá raketa sa skladá z dvoch emitorov s časticovým systémom typu *Emitte
 
 - **Obloha**: HDRI `dikhololo_night_4k.exr` z Poly Haven (*World → Environment Texture*).
   Keď súbor v `assets/` chýba, scéna použije procedurálnu oblohu (prechod + hviezdy z *Voronoi*).
-- **Zvuk**: `fireworks.wav` vložený vo *Video Sequenceri*, jedna zvuková stopa na každý výbuch,
-  posunutá o 7 snímkov (asi 0,3 s), lebo zvuk letí pomalšie než svetlo.
+- **Zvuk**: `assets/fireworks-synth.wav` je vo *Video Sequenceri* (kanál 1, od snímku 1),
+  pri renderi do FFmpeg sa uloží ako AAC. Zvuk je vlastný, zložený zo samostatných zvukov:
+  - pri štarte každej rakety **hvizd** (stúpajúci tón + šum) počas celého letu,
+  - pri výbuchu **rana** (hlboký úder + šum s dozvukom), posunutá o 7 snímkov (asi 0,3 s), lebo zvuk letí pomalšie než svetlo,
+  - pri vŕbe, crossette a pivonke **praskanie** iskier,
+  - stereo poloha podľa toho, kde na oblohe výbuch je (vľavo / vpravo).
 
-> **Stav:** `dikhololo_night_4k.exr` a `fireworks.wav` zatiaľ v `assets/` nie sú, takže aktuálny render
-> má procedurálnu oblohu a video je bez zvuku. Doplnenie v Blenderi:
-> 1. *World* → pridať *Environment Texture* s `//assets/dikhololo_night_4k.exr` → *Background Color*.
-> 2. *Video Sequencer* → *Add → Sound* `//assets/fireworks.wav` na snímky výbuchov + 7
->    (40, 58, 70, 92, 106, 132, 144, 168, 176, 194, 208, 216 → zvuk od 47, 65, 77, …).
+> **Stav:** pôvodné súbory zo zadania (`dikhololo_night_4k.exr`, `fireworks.wav`) som nemal k dispozícii.
+> Obloha je preto procedurálna (prechod + hviezdy) a zvuk je vlastný. Výmena za súbory zo zadania:
+> 1. *World* → *Environment Texture* s `//assets/dikhololo_night_4k.exr` → *Background Color*.
+> 2. *Video Sequencer* → vymeniť zvukovú stopu za `//assets/fireworks.wav` (*Add → Sound*) na snímky
+>    výbuchov + 7 (40, 58, 70, 92, 106, 132, 144, 168, 176, 194, 208, 216 → zvuk od 47, 65, 77, …).
 > 3. *Output → FFmpeg Video*, *Audio Codec: AAC* a vyrenderovať animáciu (*Ctrl+F12*).
 
 ## Render
