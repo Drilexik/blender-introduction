@@ -16,6 +16,7 @@ integrovaný obvod zabalený ako darček a reťaz LED svetielok.
 | `postcard.png` | Kamera 1: pohľadnica (1800 × 1200, pomer 3 : 2) |
 | `postcard-chip.png` | Kamera 2: detail čipu ADLERKA |
 | `postcard-tree.png` | Kamera 3: detail stromčeka |
+| `postcard-animation.mp4` | Animácia pohľadnice (5 s, 24 fps, Eevee) |
 
 | Detail čipu | Detail stromčeka |
 | --- | --- |
@@ -70,6 +71,25 @@ integrovaný obvod zabalený ako darček a reťaz LED svetielok.
 - `Camera 1 - postcard`: 40 mm, f/5,6, ostrí na stromček, pozadie je rozmazané (hĺbka ostrosti).
 - Text pohľadnice (**Veselé Vianoce**, **a úspešný nový rok 2027**, **praje Adlerka**) je rodičovaný ku kamere, takže je vždy v zábere.
 - `Camera 2 - chip detail`, `Camera 3 - tree detail`: detailné zábery.
-- Kamery sú naviazané na markery na časovej osi (snímky 1–3).
+- Detailné kamery sa zapínajú ručne (*Ctrl+Numpad 0*), na časovej osi je kvôli animácii len marker kamery pohľadnice.
 
 Render: Cycles, 192 vzoriek, denoising, AgX, 1800 × 1200.
+
+## Animácia
+
+Podľa videí [Animation for Beginners](https://www.youtube.com/watch?v=CBJp82tlR3M)
+a [Animation Quick Start Guide](https://www.youtube.com/watch?v=1_WbNMZplIQ) (Ryan King Art):
+kľúčové snímky (*I*), typy interpolácie a easing v *Graph Editore* a F-Curve modifikátory.
+
+| Čo | Ako | Snímky |
+| --- | --- | --- |
+| Kamera sa priblíži | `location` a `focus distance`, *Bezier* (ease in / ease out) | 1 → 100 |
+| Čip spadne do snehu a odrazí sa | `location Z`, interpolácia *Bounce*, *Ease Out* | 12 → 40 |
+| Text pohľadnice „vyskočí“ | `scale` 0 → 1, interpolácia *Back* (prekmit), postupne po riadkoch | 34 → 68 |
+| Hviezda sa točí stále dokola | `rotation Z`, *Linear* + modifikátor *Cycles* | celá animácia |
+| LED blikajú | *Emission Strength* materiálov, *Constant* + *Cycles*, každá farba posunutá | celá animácia |
+| Sneh padá | `location Z` celého objektu snehových vločiek, *Linear* | 1 → 120 |
+| Svetlo stromčeka bliká | `energy` bodových svetiel + modifikátor *Noise* | celá animácia |
+
+- 120 snímkov pri 24 fps (5 s). Animáciu som renderoval v Eevee (900 × 600), lebo Cycles by trval asi 12 minút na snímok. Statické obrázky sú z Cycles.
+- Markery detailných kamier som z časovej osi odstránil, aby animácia ostala celý čas na kamere pohľadnice. Detailné kamery sú v súbore ďalej.
