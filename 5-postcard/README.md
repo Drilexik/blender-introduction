@@ -17,6 +17,10 @@ integrovaný obvod zabalený ako darček a reťaz LED svetielok.
 | `postcard-chip.png` | Kamera 2: detail čipu ADLERKA |
 | `postcard-tree.png` | Kamera 3: detail stromčeka |
 | `postcard-animation.mp4` | Animácia pohľadnice (5 s, 24 fps, Eevee) |
+| `postcard-animation.gif` | Animovaný náhľad pohľadnice |
+| `cube-animation.blend` | Animovaná kocka: pozícia, rotácia, mierka a farba (Eevee) |
+| `cube-animation.mp4` | Video kocky (5 s, 1280 × 720, ide dokola) |
+| `cube-animation.gif` | Animovaný náhľad kocky |
 
 | Detail čipu | Detail stromčeka |
 | --- | --- |
@@ -77,6 +81,8 @@ Render: Cycles, 192 vzoriek, denoising, AgX, 1800 × 1200.
 
 ## Animácia
 
+![Animácia pohľadnice](postcard-animation.gif)
+
 Podľa videí [Animation for Beginners](https://www.youtube.com/watch?v=CBJp82tlR3M)
 a [Animation Quick Start Guide](https://www.youtube.com/watch?v=1_WbNMZplIQ) (Ryan King Art):
 kľúčové snímky (*I*), typy interpolácie a easing v *Graph Editore* a F-Curve modifikátory.
@@ -93,3 +99,22 @@ kľúčové snímky (*I*), typy interpolácie a easing v *Graph Editore* a F-Cur
 
 - 120 snímkov pri 24 fps (5 s). Animáciu som renderoval v Eevee (900 × 600), lebo Cycles by trval asi 12 minút na snímok. Statické obrázky sú z Cycles.
 - Markery detailných kamier som z časovej osi odstránil, aby animácia ostala celý čas na kamere pohľadnice. Detailné kamery sú v súbore ďalej.
+
+## Animovaná kocka
+
+![Animovaná kocka](cube-animation.gif)
+
+Cvičná animácia podľa tých istých videí: kocka s očami (aby bolo vidieť otáčanie), 12 kľúčových
+snímkov na štyroch vlastnostiach, 120 snímkov pri 24 fps.
+
+| Vlastnosť | Čo robí | Ako |
+| --- | --- | --- |
+| **Pozícia** (`location`) | skočí doprava, potom sa vráti späť na štart | kľúče *I → Location*, dopady *Linear*, let *Bezier* |
+| **Rotácia** (`rotation_euler`) | salto pri skoku (Y −180°), otočka okolo zvislej osi (Z 360°), prevrátenie pri skoku doprava (X 180°) | kľúče *I → Rotation* |
+| **Mierka** (`scale`) | *squash & stretch*: pri odraze a dopade sa sploští (1,3 × 1,3 × 0,7), vo vzduchu natiahne, v strede narastie na 1,6× | kľúče *I → Scale* |
+| **Farba** (*Base Color* materiálu) | červená → žltá → zelená → modrá → fialová → červená | kláves *I* nad farbou v materiáli |
+
+- Posledný kľúč (snímka 120) je rovnaký ako prvý a všetky krivky majú modifikátor *Cycles*, takže animácia ide plynule dokola.
+- Pri sploštení sa kocka zároveň posunie nadol, aby stále stála na podlahe.
+- Scéna: štúdiové pozadie so šachovnicou na podlahe (aby bol pohyb čitateľný), *Sun* s ostrým tieňom, modrastý *Fill*, kamera 45 mm. Eevee s *Motion Blur*.
+
